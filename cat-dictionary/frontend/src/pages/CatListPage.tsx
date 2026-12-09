@@ -29,6 +29,8 @@ export default function CatListPage() {
 
   // 즐겨찾기 필터는 서버가 아니라 브라우저에서 처리 (즐겨찾기는 DB에 없음)
   const visibleCats = onlyFavorites ? cats?.filter((cat) => favoriteIds.includes(cat.id)) : cats
+  // 즐겨찾기 개수는 지금 목록에 실제로 있는 동물만 셈 (삭제된 동물의 id가 남아 있어도 개수에 넣지 않음)
+  const favoriteCount = cats?.filter((cat) => favoriteIds.includes(cat.id)).length ?? 0
 
   return (
     <div className="space-y-6">
@@ -74,7 +76,7 @@ export default function CatListPage() {
             onChange={(e) => setOnlyFavorites(e.target.checked)}
             className="h-4 w-4 accent-rose-500"
           />
-          ❤️ 즐겨찾기만 보기 ({favoriteIds.length})
+          ❤️ 즐겨찾기만 보기 ({favoriteCount})
         </label>
       </section>
 
