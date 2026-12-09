@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* 라이트 모드 단일 테마: 기본 배경과 글자색만 지정 */
+body {
+  @apply bg-amber-50/40 text-gray-800 antialiased;
+}

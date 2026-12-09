@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: cat-dictionary
+  profiles:
+    active: supabase
+
+springdoc:
+  paths-to-exclude: /scalar/**
+
+scalar:
+  enabled: true
+  url: /v3/api-docs
+
+# 프론트엔드 주소 (여러 개면 쉼표로 구분), 환경 변수 CORS_ORIGIN이 없으면 Vite 개발 서버 주소 사용
+cors:
+  origin: ${CORS_ORIGIN:http://localhost:5173}

@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    # Supabase > Connect > Direct > Session pooler 의 host로 바꿀 것 (aws-0-... 또는 aws-1-...)
+    # 비밀번호는 절대 yml에 적지 말고 IntelliJ 실행 구성의 환경 변수로 전달
+    url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require
+    driver-class-name: org.postgresql.Driver
+    username: ${SUPABASE_DB_USERNAME}
+    password: ${SUPABASE_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 10000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # 테이블은 supabase/cats.sql로 만들고, 엔티티와 일치하는지만 검사
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Supabase가 발급한 JWT(ES256)를 공개키(JWKS)로 검증
+          jwk-set-uri: ${SUPABASE_URL}/auth/v1/.well-known/jwks.json
+          jws-algorithms: ES256
+
+supabase:
+  url: ${SUPABASE_URL}
+  publishable-key: ${SUPABASE_PUBLISHABLE_KEY}

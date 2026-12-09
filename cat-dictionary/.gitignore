@@ -1,0 +1,20 @@
+# 비밀 값 (환경 변수 파일)
+.env
+.env.local
+**/.env.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 보고서 초안 (필요하면 이 줄 삭제)
+report/~$*
+
+# AI 작업용 문서 (GitHub에 올리지 않음)
+CLAUDE.md
+PROMPT.md
+AI_NOTES.md
+
+# 보고서 초안 (제출용 문서는 저장소에 올리지 않음)
+report/
